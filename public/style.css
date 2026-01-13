@@ -1,0 +1,27 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#081a2b, #0d2b45);
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: #132f4c;
+  width: 340px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.up {
+  color: #4caf50;
+}
+
+.down {
+  color: #f44336;
+}
+
+.alert {
+  font-weight: bold;
+  margin-top: 10px;
+}
