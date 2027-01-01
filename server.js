@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import axios from 'axios';
 import path from 'path';
@@ -7,7 +8,8 @@ const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // --- CONFIGURATION ---
-const API_KEY = 'add-your-api-key'; // 1. Put your CurrencyFreaks Key here
+const API_KEY = process.env.CURRENCYFREAKS_API_KEY; // Loaded from the .env file
+const headers = { 'X-apikey': API_KEY };
 
 app.use(express.static('public'));
 
@@ -28,15 +30,19 @@ app.get('/api/forex-data', async (req, res) => {
     
     try {
         // 1. Get Latest Rates
-        const latestUrl = `https://api.currencyfreaks.com/v2.0/rates/latest?apikey=${API_KEY}&symbols=${requestedSymbols}`;
-        const latestRes = await axios.get(latestUrl);
+        const latestRes = await axios.get('https://api.currencyfreaks.com/v2.0/rates/latest', {
+            params: { symbols: requestedSymbols },
+            headers
+        });
 
         // 2. Get Historical Rates (24h ago)
         const yesterday = new Date();
         yesterday.setDate(yesterday.getDate() - 1);
         const dateStr = yesterday.toISOString().split('T')[0];
-        const histUrl = `https://api.currencyfreaks.com/v2.0/rates/historical?apikey=${API_KEY}&date=${dateStr}&symbols=${requestedSymbols}`;
-        const histRes = await axios.get(histUrl);
+        const histRes = await axios.get('https://api.currencyfreaks.com/v2.0/rates/historical', {
+            params: { date: dateStr, symbols: requestedSymbols },
+            headers
+        });
 
         // 3. Get Full Names from Symbols Endpoint
         const symRes = await axios.get('https://api.currencyfreaks.com/v2.0/currency-symbols');
